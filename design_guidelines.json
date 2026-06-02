@@ -1,0 +1,165 @@
+{
+  "project_name": "Ice Dive Search Engine",
+  "theme_and_archetype": {
+    "domain": "Search Engine / SaaS App",
+    "theme": "Tri-state Theme: Default (Abyssal Teal), Dark (Obsidian), Light (Stark)",
+    "archetype": "Archetype 4 (Swiss & High-Contrast) mixed with Archetype 5 (Jewel & Luxury) for the deep teal default",
+    "reasoning": "The user explicitly requested Teal as the default, alongside Light and Dark modes. Standard teal (#1B93A4) is generic and forbidden. Instead, the 'Teal' mode uses a sophisticated 'Abyssal Teal' (#04151A) to mimic the deep ocean/iceberg aesthetic of 'Ice Dive', bringing a cinematic, high-end feel, while Light/Dark modes stick to high-contrast Swiss utility for fast reading."
+  },
+  "colors": {
+    "css_variables_strategy": "Use data-theme attributes on the html/body element (e.g., data-theme='teal', class='dark', class='light') to manage the three themes. Define these in index.css.",
+    "themes": {
+      "teal_default": {
+        "background": "#04151A",
+        "surface": "#082833",
+        "border": "#0C4554",
+        "text_primary": "#E5F4F7",
+        "text_secondary": "#80B6C4",
+        "primary_accent": "#00F2FE",
+        "primary_hover": "#40F5FE",
+        "focus_ring": "#00F2FE"
+      },
+      "dark_mode": {
+        "background": "#09090B",
+        "surface": "#18181B",
+        "border": "#27272A",
+        "text_primary": "#FAFAFA",
+        "text_secondary": "#A1A1AA",
+        "primary_accent": "#FFFFFF",
+        "primary_hover": "#E4E4E7",
+        "focus_ring": "#FFFFFF"
+      },
+      "light_mode": {
+        "background": "#FFFFFF",
+        "surface": "#F4F4F5",
+        "border": "#E4E4E7",
+        "text_primary": "#09090B",
+        "text_secondary": "#71717A",
+        "primary_accent": "#000000",
+        "primary_hover": "#27272A",
+        "focus_ring": "#000000"
+      }
+    },
+    "forbidden": [
+      "Generic Teal (#1B93A4) - use the Abyssal Teal palette provided.",
+      "Generic Purple (#9D4CDD)",
+      "Muddy grays without hue tinting."
+    ]
+  },
+  "typography": {
+    "strategy": "The 'Editorial Future' (Wide Display Sans + Geometric Body).",
+    "fonts": {
+      "headings": "'Outfit', sans-serif (High-tech, circular, stark)",
+      "body": "'Manrope', sans-serif (Highly readable, neutral geometric)",
+      "mono": "'JetBrains Mono', monospace (For citations, URLs, search metadata)"
+    },
+    "hierarchy": {
+      "h1": "text-5xl sm:text-6xl tracking-tighter font-light",
+      "h2": "text-3xl sm:text-4xl tracking-tight font-medium",
+      "h3": "text-xl sm:text-2xl font-medium",
+      "h4": "text-lg sm:text-xl font-semibold",
+      "body": "text-base leading-relaxed",
+      "labels": "text-xs tracking-[0.2em] uppercase font-bold text-secondary"
+    },
+    "forbidden_fonts": ["Inter (for headings)", "Roboto", "Open Sans", "Space Grotesk"]
+  },
+  "layout_and_spacing": {
+    "spacing_scale": "Generous Spacing Philosophy. Use p-8, p-12 for distinct sections. Grid gaps should be gap-8 to gap-12.",
+    "alignment": "Search home should be perfectly center-aligned (Gestalt figure-ground). Search results should be strictly left-aligned in a 'Control Room Grid' for scannability.",
+    "grids": {
+      "home_page": "Single column, absolute center. Focus entirely on the search bar (The Hero).",
+      "results_page": "Bento Grid strategy. AI Summary (col-span-full md:col-span-8), Quick Facts (col-span-4), Standard Web Links in a vertical stack (col-span-full md:col-span-8).",
+      "media_search": "Masonry-style or irregular grid. Mix 1x1, 16:9, and 9:16 aspect ratios. Grid items MUST be direct children of the grid container."
+    }
+  },
+  "surfaces_and_micro_themes": {
+    "search_bar": {
+      "style": "Glassmorphism (The Crystal Variant)",
+      "classes": "backdrop-blur-2xl bg-white/5 dark:bg-black/20 border border-white/10 dark:border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.2)] rounded-2xl"
+    },
+    "ai_summary_card": {
+      "style": "The Tracing Beam / Grid Borders",
+      "classes": "relative overflow-hidden border border-border bg-surface p-6 rounded-xl",
+      "note": "Include a subtle top-border gradient or animated glow to signify AI parsing."
+    },
+    "result_items": {
+      "style": "Flat Solid (No Glass)",
+      "classes": "py-6 border-b border-border/40 hover:bg-surface/50 transition-colors duration-200"
+    }
+  },
+  "motion_and_interactions": {
+    "search_transition": "Framer Motion. Search bar scales down and moves from center to the top sticky header upon query submission.",
+    "hover_states": "ALWAYS explicitly set text color on hover. e.g., hover:bg-surface hover:text-primary_accent.",
+    "focus_states": "CRITICAL: Visible focus rings on all inputs and buttons. focus:ring-2 focus:ring-primary_accent focus:outline-none focus:ring-offset-2 focus:ring-offset-background.",
+    "loading": "Use a subtle indeterminate progress bar at the top edge of the screen, or a skeleton loader with a 'breathing' opacity animation, rather than a generic spinner."
+  },
+  "components": {
+    "buttons": "Shadcn based. Square or slightly rounded (rounded-md). High contrast.",
+    "inputs": "Massive padding on the main search bar (py-4 px-6 text-lg). No native styling. Use Shadcn input customized with the Crystal Glass style.",
+    "tabs": "For Web, Images, Videos, History. Use Shadcn Tabs, but remove the background of the TabList. Use a simple bottom border for active states (text-primary_accent border-b-2 border-primary_accent) to keep it minimal.",
+    "auth": "Shadcn Dialog/Modal for Login/Register, utilizing pure HTML/Tailwind for the split-screen image/form layout.",
+    "icons": "Use 'lucide-react'. Sharp, consistent, 1.5px stroke weight."
+  },
+  "media_assets": {
+    "note": "The main agent MUST use these exact URLs. NO PLACEHOLDERS.",
+    "images": [
+      {
+        "category": "logo",
+        "slug": "ice_dive_logo",
+        "url": "https://static.prod-images.emergentagent.com/jobs/54e33d4c-38f8-4b94-a99a-810a65ee6274/images/b6e09b459eee91fe8d327d6aba4a5729a33d648b5e592d6bf402126618a908bd.png",
+        "description": "Minimal geometric iceberg logo, use in header and home hero."
+      },
+      {
+        "category": "hero_background",
+        "slug": "glacier_bg",
+        "url": "https://static.prod-images.emergentagent.com/jobs/54e33d4c-38f8-4b94-a99a-810a65ee6274/images/211a8cb297a3b8d850dab54ab672b9f09a108a758ac0823344529997784138cc.png",
+        "description": "Abstract digital glacier background. Apply as a fixed background on the home page with a heavy gradient overlay (e.g., bg-black/50 to bg-black/80) so the search bar pops."
+      },
+      {
+        "category": "auth_cover",
+        "slug": "search_hero_art",
+        "url": "https://static.prod-images.emergentagent.com/jobs/54e33d4c-38f8-4b94-a99a-810a65ee6274/images/a198a9bd8133ad80188e851eb4db69378de5a57ee58a652143663ee4aa606414.png",
+        "description": "3D glassmorphism art. Use as the 50% split-screen cover image for the Login/Register modal or page."
+      },
+      {
+        "category": "image_search_placeholder_1",
+        "url": "https://images.unsplash.com/photo-1536926272468-cbd90ef4c553?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwxfHxkYXJrJTIwaWNlYmVyZyUyMG9jZWFufGVufDB8fHx8MTc3NjIzNzU0MXww&ixlib=rb-4.1.0&q=85",
+        "description": "Dark iceberg under cloud, use for dummy image/video search results."
+      },
+      {
+        "category": "image_search_placeholder_2",
+        "url": "https://images.unsplash.com/photo-1775146272898-370171a9ab3e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwzfHxkYXJrJTIwaWNlYmVyZyUyMG9jZWFufGVufDB8fHx8MTc3NjIzNzU0MXww&ixlib=rb-4.1.0&q=85",
+        "description": "Ice chunk on black sand, use for dummy image/video search results."
+      },
+      {
+        "category": "image_search_placeholder_3",
+        "url": "https://images.unsplash.com/photo-1550757615-65043715811d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwyfHxkYXJrJTIwaWNlYmVyZyUyMG9jZWFufGVufDB8fHx8MTc3NjIzNzU0MXww&ixlib=rb-4.1.0&q=85",
+        "description": "Iceberg on sea, use for dummy image/video search results."
+      }
+    ]
+  },
+  "testing": {
+    "attributes": [
+      "data-testid='search-input'",
+      "data-testid='search-submit-button'",
+      "data-testid='theme-toggle'",
+      "data-testid='login-button'",
+      "data-testid='search-tab-web'",
+      "data-testid='search-tab-images'",
+      "data-testid='search-tab-videos'",
+      "data-testid='search-history-link'",
+      "data-testid='saved-searches-link'",
+      "data-testid='search-result-item'"
+    ],
+    "instructions": "All interactive and key informational elements MUST include these data-testid attributes to facilitate robust automated testing."
+  },
+  "instructions_to_main_agent": [
+    "Setup the Theme Provider to support 3 states: 'teal' (default), 'dark', 'light'. Map these to CSS variables in index.css and use Tailwind's configuration or utility classes to switch.",
+    "Build the Search Input as a massive, high-end 'Crystal Glass' component. No generic border lines. Use the `backdrop-blur-2xl bg-white/5` pattern.",
+    "Implement 'Web Search', 'Image Search', and 'Video Search' views using tabs. Do NOT use generic Shadcn tab styles. Customize them to be minimal bottom-bordered text.",
+    "For 'Search History' and 'Saved Searches', create a beautiful Sidebar or an elegant Dropdown menu that slides in.",
+    "Mock user authentication via standard Shadcn Dialogs/Forms but do not rely on actual backend auth unless configured.",
+    "DO NOT use Inter or Space Grotesk. Import Outfit and Manrope via Next.js Google Fonts.",
+    "Use standard pure HTML/Tailwind for the landing page hero structure to ensure complete design freedom, only utilizing Shadcn for complex interactions like Tabs or Dialogs."
+  ]
+}
